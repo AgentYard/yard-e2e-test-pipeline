@@ -1,0 +1,131 @@
+name: E2E Test Pipeline
+description: Full flow test
+namespace: default
+architecture: sequential
+environment: dev
+orchestrator_config:
+  llm_model: null
+  conditions: null
+  engine_type: chain_executor
+  routing_mode: sequential
+  system_prompt: ''
+  max_iterations: 10
+  merge_agent_id: null
+  merge_strategy: null
+  llm_temperature: null
+  fallback_agent_id: null
+  quality_threshold: null
+  reflection_prompt: null
+  quality_metric_key: null
+  reflection_enabled: null
+  max_refinement_loops: null
+  allow_partial_results: null
+  fanout_timeout_seconds: null
+memory_config:
+  open: true
+  schema: null
+  strict: false
+  strategy: shared_bus
+  persistence: session
+  initial_context: null
+  max_memory_keys: 100
+  memory_ttl_seconds: null
+error_recovery:
+  dead_letter_queue: true
+  max_total_retries: 10
+  on_system_failure: return_partial
+  global_timeout_seconds: 300
+  circuit_breaker_enabled: true
+  circuit_breaker_threshold: 3
+  circuit_breaker_reset_seconds: 60
+observability:
+  log_level: info
+  trace_enabled: true
+  metrics_enabled: true
+  trace_include_io: true
+  webhook_on_failure: null
+  webhook_on_complete: null
+  trace_include_memory: true
+nodes:
+- id: n1
+  config:
+    retries: 1
+    on_failure: abort
+    input_mapping: null
+    memory_access: read-write
+    retry_backoff: fixed
+    system_prompt: null
+    output_mapping: null
+    rate_limit_rpm: null
+    retry_delay_ms: 1000
+    timeout_seconds: 30
+    cache_ttl_seconds: null
+    fallback_agent_id: null
+  agent_id: d53429ac-4d02-4c5c-97e1-15b35ffd3ae6
+  position:
+    x: 0.0
+    y: 0.0
+  agent_version: latest
+- id: n2
+  config:
+    retries: 1
+    on_failure: abort
+    input_mapping: null
+    memory_access: read-write
+    retry_backoff: fixed
+    system_prompt: null
+    output_mapping: null
+    rate_limit_rpm: null
+    retry_delay_ms: 1000
+    timeout_seconds: 30
+    cache_ttl_seconds: null
+    fallback_agent_id: null
+  agent_id: d4292834-8796-4192-b20c-6925c9b78f04
+  position:
+    x: 300.0
+    y: 0.0
+  agent_version: latest
+- id: n3
+  config:
+    retries: 1
+    on_failure: abort
+    input_mapping: null
+    memory_access: read-write
+    retry_backoff: fixed
+    system_prompt: null
+    output_mapping: null
+    rate_limit_rpm: null
+    retry_delay_ms: 1000
+    timeout_seconds: 30
+    cache_ttl_seconds: null
+    fallback_agent_id: null
+  agent_id: e92da473-5c9f-4b9b-80a3-7f054465c0f4
+  position:
+    x: 600.0
+    y: 0.0
+  agent_version: latest
+edges:
+- id: e1
+  condition: null
+  transform:
+    mappings: null
+    strategy: passthrough
+    llm_model: null
+    llm_prompt: null
+  memory_keys: null
+  memory_pass: full
+  source_node_id: n1
+  target_node_id: n2
+  schema_compatibility: null
+- id: e2
+  condition: null
+  transform:
+    mappings: null
+    strategy: passthrough
+    llm_model: null
+    llm_prompt: null
+  memory_keys: null
+  memory_pass: full
+  source_node_id: n2
+  target_node_id: n3
+  schema_compatibility: null
